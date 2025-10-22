@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Advanced Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="script" href="static/script.js">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Advanced Password Generator</h1>
+        
+
+        
+        <form method="post">
+            <label for="length">Password length:</label>
+            <input type="number" id="length" name="length" min="1" required />
+
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="use_letters" checked /> Include Letters</label>
+                <label><input type="checkbox" name="use_digits" checked /> Include Digits</label>
+                <label><input type="checkbox" name="use_symbols" checked /> Include Symbols</label>
+            </div>
+
+            <button type="submit">Generate Password</button>
+        </form>
+
+        
+            <div class="password-result">
+                <h2>Your Generated Password is:</h2>
+                <p>{{ password }}</p>
+            </div>
+        
+    </div>
+</body>
+</html>
